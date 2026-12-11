@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كن فخورًا بنفسك | Be Proud of Yourself</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Cairo & Amiri -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fffdf0',
+                            100: '#fefbca',
+                            200: '#fdf495',
+                            300: '#fce856',
+                            400: '#fbd724',
+                            500: '#e5b80b',
+                            600: '#c59305',
+                            700: '#9d6d06',
+                            800: '#82550c',
+                            900: '#6f4411',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #fcfbf7 0%, #f7f3e8 100%);
+            color: #2b2b2b;
+            min-height: 100vh;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-gradient-bg {
+            background: linear-gradient(135deg, #bf953f 0%, #d4af37 50%, #aa771c 100%);
+        }
+
+        .gold-gradient-bg-hover:hover {
+            background: linear-gradient(135deg, #d4af37 0%, #e5c158 50%, #c59305 100%);
+        }
+
+        .gold-card-border {
+            border: 2px solid transparent;
+            border-image: linear-gradient(to bottom right, #bf953f, #fcf6ba, #aa771c) 1;
+        }
+
+        .gold-box-shadow {
+            box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.25), 0 8px 10px -6px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Certificate Ornate Frame */
+        .certificate-border {
+            border: 12px double #c59305;
+            background: radial-gradient(circle at center, #ffffff 0%, #fffdf7 100%);
+            box-shadow: inset 0 0 30px rgba(197, 147, 5, 0.15), 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* Pattern backgrounds */
+        .bg-pattern {
+            background-image: radial-gradient(#d4af37 0.75px, transparent 0.75px), radial-gradient(#d4af37 0.75px, #fcfbf7 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            background-opacity: 0.05;
+        }
+
+        /* Animations */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(212, 175, 55, 0.8); }
+        }
+
+        .glow-effect {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-pattern flex flex-col min-h-screen text-slate-800">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-gold-400/30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Channel Branding -->
+            <div class="flex items-center space-x-3 space-x-reverse cursor-pointer" onclick="showSection('welcomeScreen')">
+                <div class="w-11 h-11 rounded-full gold-gradient-bg flex items-center justify-center text-white shadow-md font-bold text-xl border-2 border-white">
+                    <i class="fa-solid font-amiri text-2xl">👑</i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-extrabold gold-gradient-text tracking-wide leading-tight">
+                        كن فخورًا بنفسك
+                    </h1>
+                    <p class="text-xs text-amber-700 font-semibold tracking-wider">Be Proud of Yourself</p>
+                </div>
+            </div>
+
+            <!-- Header Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button onclick="openAdminAuthModal()" class="px-3.5 py-1.5 rounded-full text-xs md:text-sm font-bold bg-amber-50 text-amber-900 border border-gold-400 hover:bg-gold-500 hover:text-white transition-all flex items-center gap-1.5 shadow-sm">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>لوحة الإدارة</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto p-4 md:p-6 flex flex-col justify-center">
+
+        <!-- 1. WELCOME & NAME INPUT SECTION -->
+        <section id="welcomeScreen" class="w-full bg-white rounded-3xl p-6 md:p-10 shadow-xl border border-gold-300 text-center relative overflow-hidden my-auto">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-gold-200/20 rounded-full blur-2xl -z-0"></div>
+            <div class="absolute bottom-0 left-0 w-40 h-40 bg-amber-300/20 rounded-full blur-3xl -z-0"></div>
+            
+            <div class="relative z-10">
+                <div class="inline-block p-4 rounded-full bg-amber-50 text-gold-600 mb-4 shadow-inner border border-gold-200">
+                    <i class="fa-solid fa-wand-magic-sparkles text-4xl"></i>
+                </div>
+                
+                <h2 class="text-2xl md:text-4xl font-extrabold text-gray-800 mb-3">
+                    أهلاً بك في رحلة التحدي والبهجة ✨
+                </h2>
+                <p class="text-gray-600 max-w-lg mx-auto text-sm md:text-base mb-8 leading-relaxed">
+                    اختر لعبتك المفضلة، واستمتع بتحديات مليئة بالمرح والضحك والإيجابية، واحصل على <span class="font-bold text-gold-600">شهادة إنجاز مخصصة بلقب مميز</span> باسمك!
+                </p>
+
+                <!-- Form Name Entry -->
+                <div class="max-w-md mx-auto space-y-4">
+                    <div class="text-right">
+                        <label for="playerName" class="block text-sm font-bold text-gray-700 mb-1">اكتب اسمك الكريـم للبدء:</label>
+                        <div class="relative">
+                            <input type="text" id="playerName" placeholder="مثال: أحمد، سارة، البطل الصغير..." 
+                                class="w-full px-4 py-3.5 pr-11 rounded-2xl border-2 border-gold-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-200 outline-none transition text-gray-800 font-semibold shadow-sm">
+                            <i class="fa-solid fa-user text-gold-500 absolute top-4 right-4 text-lg"></i>
+                        </div>
+                        <p id="nameError" class="text-red-500 text-xs mt-1 hidden font-semibold">لطفاً أدخل اسمك للبدء بالمغامرة!</p>
+                    </div>
+
+                    <button onclick="startSelection()" class="w-full py-4 rounded-2xl gold-gradient-bg text-white font-extrabold text-lg shadow-lg gold-gradient-bg-hover transform active:scale-98 transition flex items-center justify-center gap-2">
+                        <span>الانتقال لاختيار اللعبة</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. GAME SELECTION GRID -->
+        <section id="gameSelectScreen" class="hidden w-full space-y-6 my-auto">
+            <div class="text-center space-y-2">
+                <span id="greetingTag" class="inline-block px-4 py-1 rounded-full bg-gold-100 text-gold-800 font-bold text-sm border border-gold-300">
+                    مرحباً بك!
+                </span>
+                <h2 class="text-2xl md:text-3xl font-black text-gray-800">اختر مسابقتك أو لعبتك المفضلة</h2>
+                <p class="text-xs md:text-sm text-gray-500">ملاحظة: يمكنك المشاركة في لعبة واحدة فقط في هذه الجلسة ✨</p>
+            </div>
+
+            <!-- Games Grid (6 Games) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Game 1 -->
+                <div onclick="selectGame('quiz')" class="bg-white rounded-2xl p-5 border-2 border-gold-200 shadow-md hover:shadow-xl hover:border-gold-500 transition-all cursor-pointer group flex items-start space-x-4 space-x-reverse">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 group-hover:bg-gold-500 text-gold-600 group-hover:text-white flex-shrink-0 flex items-center justify-center text-2xl transition-colors shadow-inner">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 group-hover:text-gold-600 transition-colors">1. تحدي المعلومات</h3>
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">أسئلة متنوعة وشيقة تختبر ذكاءك وثقافتك بطريقة كوميدية ممتعة.</p>
+                    </div>
+                </div>
+
+                <!-- Game 2 -->
+                <div onclick="selectGame('treasure')" class="bg-white rounded-2xl p-5 border-2 border-gold-200 shadow-md hover:shadow-xl hover:border-gold-500 transition-all cursor-pointer group flex items-start space-x-4 space-x-reverse">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 group-hover:bg-gold-500 text-gold-600 group-hover:text-white flex-shrink-0 flex items-center justify-center text-2xl transition-colors shadow-inner">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 group-hover:text-gold-600 transition-colors">2. رحلة البحث عن الكنز</h3>
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">مغامرة ألغاز تفاعلية تأخذك في مسارات مشوقة للوصول للكنز.</p>
+                    </div>
+                </div>
+
+                <!-- Game 3 -->
+                <div onclick="selectGame('personality')" class="bg-white rounded-2xl p-5 border-2 border-gold-200 shadow-md hover:shadow-xl hover:border-gold-500 transition-all cursor-pointer group flex items-start space-x-4 space-x-reverse">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 group-hover:bg-gold-500 text-gold-600 group-hover:text-white flex-shrink-0 flex items-center justify-center text-2xl transition-colors shadow-inner">
+                        <i class="fa-solid fa-face-smile-beam"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 group-hover:text-gold-600 transition-colors">3. اكتشف شخصيتك</h3>
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">أسئلة خفيفة ومسلية تنتهي بتحليل إيجابي ومضحك لشخصيتك الفريدة.</p>
+                    </div>
+                </div>
+
+                <!-- Game 4 -->
+                <div onclick="selectGame('whoami')" class="bg-white rounded-2xl p-5 border-2 border-gold-200 shadow-md hover:shadow-xl hover:border-gold-500 transition-all cursor-pointer group flex items-start space-x-4 space-x-reverse">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 group-hover:bg-gold-500 text-gold-600 group-hover:text-white flex-shrink-0 flex items-center justify-center text-2xl transition-colors shadow-inner">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 group-hover:text-gold-600 transition-colors">4. من أنا؟</h3>
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">ألغاز ذكية وطريفة عن شخصيات وأشياء غير مشهورة تحتاج إلى بديهة عالية.</p>
+                    </div>
+                </div>
+
+                <!-- Game 5 -->
+                <div onclick="selectGame('decoder')" class="bg-white rounded-2xl p-5 border-2 border-gold-200 shadow-md hover:shadow-xl hover:border-gold-500 transition-all cursor-pointer group flex items-start space-x-4 space-x-reverse">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 group-hover:bg-gold-500 text-gold-600 group-hover:text-white flex-shrink-0 flex items-center justify-center text-2xl transition-colors shadow-inner">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 group-hover:text-gold-600 transition-colors">5. فك الشفرة</h3>
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">تحدي اكتشاف الأنماط والرموز السرية لعقول العباقرة والمبدعين.</p>
+                    </div>
+                </div>
+
+                <!-- Game 6 -->
+                <div onclick="selectGame('detective')" class="bg-white rounded-2xl p-5 border-2 border-gold-200 shadow-md hover:shadow-xl hover:border-gold-500 transition-all cursor-pointer group flex items-start space-x-4 space-x-reverse">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 group-hover:bg-gold-500 text-gold-600 group-hover:text-white flex-shrink-0 flex items-center justify-center text-2xl transition-colors shadow-inner">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800 group-hover:text-gold-600 transition-colors">6. المحقق الذكي</h3>
+                        <p class="text-xs text-gray-500 mt-1 leading-relaxed">لغز استنتاجي غامض ومضحك للربط بين الأدلة والقبض على الفاعل!</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. GAMEPLAY SCREEN (Dynamic content loads here) -->
+        <section id="gameplayScreen" class="hidden w-full bg-white rounded-3xl p-6 md:p-8 shadow-xl border-2 border-gold-300 relative my-auto">
+            <!-- Dynamic header/title -->
+            <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <span id="currentGameIcon" class="text-2xl text-gold-600 bg-amber-50 p-2.5 rounded-xl border border-gold-200">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </span>
+                    <div>
+                        <h3 id="currentGameTitle" class="font-extrabold text-lg md:text-xl text-gray-800">اسم اللعبة</h3>
+                        <p class="text-xs text-amber-700 font-semibold">كن فخوراً دائماً بأدائك المحترف!</p>
+                    </div>
+                </div>
+                <div id="gameProgressBadge" class="px-3 py-1 bg-amber-100 text-amber-900 font-bold rounded-full text-xs">
+                    مرحلة 1
+                </div>
+            </div>
+
+            <!-- Dynamic game body area -->
+            <div id="gameContentArea" class="min-h-[260px] flex flex-col justify-center">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- 4. REWARD & CERTIFICATE SCREEN -->
+        <section id="certificateScreen" class="hidden w-full space-y-8 my-auto py-4">
+            
+            <!-- Confetti & Celebration Header -->
+            <div class="text-center space-y-2">
+                <div class="inline-block text-4xl animate-bounce mb-2">🎉 👑 🎉</div>
+                <h2 class="text-3xl md:text-4xl font-black gold-gradient-text">مبارك لك هذا الإنجاز الأسطوري!</h2>
+                <p class="text-gray-600 text-sm md:text-base">لقد أثبتّ بروعتك وذكائك أنك تستحق كل الفخر والاعتزاز!</p>
+            </div>
+
+            <!-- Printable / Viewable Certificate -->
+            <div id="certificateCard" class="certificate-border rounded-3xl p-6 md:p-10 text-center relative overflow-hidden max-w-2xl mx-auto shadow-2xl">
+                <!-- Background Decoration -->
+                <div class="absolute -top-10 -right-10 w-24 h-24 bg-gold-300/20 rounded-full blur-xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-24 h-24 bg-gold-300/20 rounded-full blur-xl"></div>
+
+                <!-- Certificate Header -->
+                <div class="space-y-1 mb-6 border-b-2 border-gold-200 pb-4">
+                    <h3 class="font-amiri text-2xl md:text-3xl font-bold text-amber-900 tracking-wider">شهادة إنجاز وفخر 📜</h3>
+                    <p class="text-xs text-gold-700 font-semibold tracking-widest uppercase">Certificate of Achievement</p>
+                </div>
+
+                <!-- Main Text -->
+                <div class="space-y-4 my-6">
+                    <p class="text-gray-600 font-semibold text-sm">تتقدم قناة <span class="text-gold-700 font-bold">«كن فخورًا بنفسك»</span> بأسمى آيات التقدير للبطل(ة):</p>
+                    
+                    <h4 id="certPlayerName" class="text-2xl md:text-4xl font-black text-gray-800 underline decoration-gold-400 decoration-wavy underline-offset-8 py-2">
+                        اسم المشارك
+                    </h4>
+
+                    <p class="text-gray-600 text-xs md:text-sm max-w-md mx-auto leading-relaxed pt-2">
+                        تقديراً لمشاركته المتميزة وإتمامه لعبة <span id="certGameName" class="font-bold text-amber-800"></span> بنجاح باهر ومرح عالي، وقد تقرر منحه رسمياً لقب:
+                    </p>
+
+                    <!-- Fun Title Badge -->
+                    <div class="py-3 px-6 rounded-2xl bg-amber-50 border-2 border-gold-400 inline-block shadow-sm">
+                        <span id="certTitleBadge" class="text-lg md:text-2xl font-black text-amber-900 font-amiri">
+                            👑 العبقري الأسطوري 👑
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Certificate Footer & Gold Seal Logo -->
+                <div class="pt-6 border-t border-gold-200 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="text-right text-xs text-gray-500">
+                        <p class="font-bold text-gray-700">تاريخ الإصدار:</p>
+                        <p id="certDate"></p>
+                    </div>
+
+                    <!-- Channel Gold Seal (Embedded Logo) -->
+                    <div class="w-20 h-20 rounded-full gold-gradient-bg border-4 border-white shadow-xl flex flex-col items-center justify-center text-white p-1 text-center transform hover:rotate-12 transition-transform">
+                        <span class="text-xs font-bold leading-tight font-amiri">👑</span>
+                        <span class="text-[9px] font-black leading-tight tracking-tighter">كن فخوراً</span>
+                        <span class="text-[7px] opacity-90">BE PROUD</span>
+                    </div>
+
+                    <div class="text-left text-xs text-gray-500">
+                        <p class="font-bold text-amber-800 font-amiri text-sm">إدارة القناة</p>
+                        <p class="italic text-[10px]">توقيع واعتماد رسمي ✨</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Print / Download Button -->
+            <div class="text-center">
+                <button onclick="window.print()" class="px-6 py-3 rounded-full bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm shadow-md transition flex items-center gap-2 mx-auto">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة / حفظ الشهادة</span>
+                </button>
+            </div>
+
+            <!-- 5. PRIVATE MESSAGE SECTION TO CHANNEL OWNER -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 border-2 border-gold-300 shadow-lg max-w-2xl mx-auto space-y-4">
+                <div class="flex items-center gap-3 text-amber-800">
+                    <i class="fa-solid fa-paper-plane text-2xl"></i>
+                    <h3 class="font-bold text-lg md:text-xl">اكتب رسالة خاصة لصاحب القناة 💌</h3>
+                </div>
+                <p class="text-xs text-gray-500 leading-relaxed">
+                    رسالتك هذه ستصل سرّياً ومباشرة إلى لوحة إدارة القناة ولن يراها أي مشارك آخر. شاركنا رأيك، كلمتك، أو أي رسالة تحفيزية!
+                </p>
+
+                <textarea id="privateMessageInput" rows="3" placeholder="اكتب رسالتك الجميلة هنا..." 
+                    class="w-full p-4 rounded-2xl border-2 border-gold-200 focus:border-gold-500 outline-none transition text-sm text-gray-800 resize-none shadow-inner"></textarea>
+
+                <button onclick="sendPrivateMessage()" id="sendMessageBtn" class="w-full py-3.5 rounded-xl gold-gradient-bg text-white font-bold text-sm shadow-md gold-gradient-bg-hover transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-envelope-circle-check"></i>
+                    <span>إرسال الرسالة السرية</span>
+                </button>
+                <div id="messageSentAlert" class="hidden p-3 rounded-xl bg-emerald-50 text-emerald-700 text-xs text-center font-bold border border-emerald-200">
+                    ✅ تم إرسال رسالتك السرية بنجاح إلى صاحب القناة! شكراً لك.
+                </div>
+            </div>
+
+            <!-- Restart / Re-play Button -->
+            <div class="text-center pt-4">
+                <button onclick="location.reload()" class="text-xs text-gray-500 underline hover:text-gold-600 transition">
+                    العودة للرئيسية واللعب باسم آخر
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. ADMIN PANEL SCREEN -->
+        <section id="adminPanelScreen" class="hidden w-full bg-white rounded-3xl p-6 md:p-8 shadow-2xl border-2 border-gold-400 my-auto space-y-6">
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-200 pb-4">
+                <div class="flex items-center gap-3">
+                    <div class="p-3 bg-amber-100 text-amber-900 rounded-2xl text-xl">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-black text-gray-800">لوحة الإدارة الخاصة بالقناة 👑</h2>
+                        <p class="text-xs text-gray-500">منطقة سريّة خاصة لصاحب القناة فقط لمتابعة المشاركات والرسائل</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="showSection('welcomeScreen')" class="px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs transition">
+                        <i class="fa-solid fa-house ml-1"></i> الرئيسية
+                    </button>
+                    <button onclick="clearAllData()" class="px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs transition border border-red-200">
+                        <i class="fa-solid fa-trash ml-1"></i> مسح البيانات
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Overview Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-amber-50 border border-gold-300 text-center">
+                    <span class="text-xs font-bold text-amber-800 block mb-1">إجمالي المشاركين</span>
+                    <span id="totalParticipantsCount" class="text-3xl font-black text-gold-700">0</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-gold-300 text-center">
+                    <span class="text-xs font-bold text-amber-800 block mb-1">عدد الرسائل السرية</span>
+                    <span id="totalMessagesCount" class="text-3xl font-black text-gold-700">0</span>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border border-gold-300 text-center">
+                    <span class="text-xs font-bold text-amber-800 block mb-1">اللعبة الأكثر تفاعلاً</span>
+                    <span id="topGameName" class="text-base font-black text-gold-700 mt-2 block">-</span>
+                </div>
+            </div>
+
+            <!-- Participants & Messages Table -->
+            <div class="space-y-3">
+                <h3 class="font-bold text-gray-800 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-list-check text-gold-600"></i>
+                    <span>سجل المشاركين والرسائل الخاصّة:</span>
+                </h3>
+
+                <div class="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+                    <table class="w-full text-right text-xs md:text-sm">
+                        <thead class="bg-amber-100/70 text-amber-900 font-bold">
+                            <tr>
+                                <th class="p-3">#</th>
+                                <th class="p-3">اسم المشارك</th>
+                                <th class="p-3">اللعبة</th>
+                                <th class="p-3">اللقب المحقق</th>
+                                <th class="p-3">التاريخ</th>
+                                <th class="p-3">الرسالة الخاصة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody" class="divide-y divide-gray-100 bg-white">
+                            <!-- Injected dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ADMIN AUTHENTICATION MODAL -->
+    <div id="adminAuthModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-sm w-full space-y-5 border-2 border-gold-400 shadow-2xl relative animate-scaleUp">
+            <button onclick="closeAdminAuthModal()" class="absolute top-4 left-4 text-gray-400 hover:text-gray-600 text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-full bg-amber-100 text-gold-600 flex items-center justify-center text-xl mx-auto border border-gold-300">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-gray-800">الدخول للوحة الإدارة</h3>
+                <p class="text-xs text-gray-500">يرجى إدخال كلمة السر السرية الخاصة بصاحب القناة:</p>
+            </div>
+
+            <div class="space-y-3">
+                <input type="password" id="adminPasswordInput" placeholder="أدخل كلمة السر هنا..." 
+                    class="w-full px-4 py-3 rounded-xl border-2 border-gold-300 focus:border-gold-500 outline-none text-center font-bold tracking-widest text-gray-800">
+                <p id="authErrorMsg" class="text-red-500 text-xs text-center font-semibold hidden">كلمة السر غير صحيحة!</p>
+
+                <button onclick="verifyAdminPassword()" class="w-full py-3 rounded-xl gold-gradient-bg text-white font-bold text-sm shadow-md gold-gradient-bg-hover transition">
+                    دخول اللوحة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-4 text-center text-xs text-gray-500 border-t border-gold-200/50 bg-white/50 backdrop-blur-sm">
+        <p>جميع الحقوق محفوظة لقناة <span class="font-bold text-gold-700">«كن فخورًا بنفسك»</span> © <span id="currentYear"></span></p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- GLOBAL STATE ---
+        let currentParticipant = {
+            id: null,
+            name: '',
+            gameId: '',
+            gameTitle: '',
+            badgeTitle: '',
+            date: '',
+            message: ''
+        };
+
+        const ADMIN_PASSWORD_KEY = 'beproud2026'; // Default Secret Password
+
+        // Games Data
+        const gamesData = {
+            quiz: {
+                title: 'تحدي المعلومات الذكي',
+                icon: '<i class="fa-solid fa-brain"></i>',
+                questions: [
+                    {
+                        q: 'ما هو الشيء الذي إذا أخذنا منه كَبُر، وإذا أضفنا إليه صَغُر؟',
+                        options: ['الحفرة 🕳️', 'التفكير 🤔', 'البيتزا 🍕', 'العطلة الصيفية ☀️'],
+                        correct: 0,
+                        feedback: 'إجابة مذهلة! أنت تمتلك عقلاً يزن جبالاً من الذكاء!'
+                    },
+                    {
+                        q: 'ما هو الشيء الذي يستطيع الكتابة ولكن لا يمكنه القراءة؟',
+                        options: ['القلم ✏️', 'الهاتف 📱', 'الطابعة 🖨️', 'العبقري المسرع 🏃'],
+                        correct: 0,
+                        feedback: 'يا سلام! بديهة سريعة وذكاء رائع!'
+                    },
+                    {
+                        q: 'لماذا تدور الأرض حول الشمس؟',
+                        options: ['لأنها تحب الحركة 🏃‍♂️', 'بسبب الجاذبية الشمسية ☀️', 'لأنها تبحث عن الواي فاي 📶', 'لكي تنام ليلاً 🌙'],
+                        correct: 1,
+                        feedback: 'رائع جداً! معلوماتك العلمية مبهرة وممتازة!'
+                    }
+                ],
+                titles: ['العبقري الفكاهي الأسطوري 🧠👑', 'موسوعة المعرفة البراقة 🌟', 'ملك البديهة والذكاء ⚡']
+            },
+            treasure: {
+                title: 'رحلة البحث عن الكنز',
+                icon: '<i class="fa-solid fa-map-location-dot"></i>',
+                steps: [
+                    {
+                        story: 'أنت الآن في غابة العجائب والابتسامات، أمامك مفترق طريقين مجهولين! أي طريق تختار لمواصلة مغامرتك؟',
+                        choices: [
+                            { text: 'طريق الأنقاض الذهبية 🪙', next: 1, textFeedback: 'اختيار ممتاذ! وجدت بوابات مشرقة.' },
+                            { text: 'ممر الأشجار الضاحكة 🌳', next: 1, textFeedback: 'الأشجار شجعتك وأعطتك خريطة سحرية!' }
+                        ]
+                    },
+                    {
+                        story: 'وصلت إلى جسر خشبي قديم يقف عليه حارس لطيف يطلب منك حزر فزورة: "شيء يُحييك كل يوم دون أن يتكلم؟"',
+                        choices: [
+                            { text: 'المرآة 🪞', next: 2, textFeedback: 'صحيح! ابتسم الحارس وفتح لك الجسر.' },
+                            { text: 'شمس الصباح 🌅', next: 2, textFeedback: 'إجابة ملهمة وجميلة جداً! أتاح لك المرور.' }
+                        ]
+                    },
+                    {
+                        story: 'أمامك الصندوق الذهبي الأخير! ماذا تفتح لمشاهدة الكنز الأكبر؟',
+                        choices: [
+                            { text: 'فتح الصندوق بالمفتاح الماسي 🔑', next: 'win', textFeedback: 'مبروك! وجدت مرآة كتب عليها: الكنز الحقيقي هو ثقتك بنفسك!' }
+                        ]
+                    }
+                ],
+                titles: ['مكتشف الكنوز الملكي 🗝️💎', 'مغامر الشجاعة والبهجة 🗺️✨', 'بطل الألغاز الاستكشافية 🏆']
+            },
+            personality: {
+                title: 'اكتشف شخصيتك الإيجابية',
+                icon: '<i class="fa-solid fa-face-smile-beam"></i>',
+                questions: [
+                    {
+                        q: 'كيف تتصرف عندما تواجه يوماً مليئاً بالتحديات؟',
+                        options: ['أبتسم وأقول: أنا أقدَر عليها! 💪', 'آخذ قسطاً من الراحة مع مشروبي المفضّل ☕', 'أحول كل تحدٍ إلى لعبة ممتعة 🎮']
+                    },
+                    {
+                        q: 'ما هي ميزتك الكبرى التي يحبها أصدقاؤك فيك؟',
+                        options: ['قلبك الطيب وابتسامتك الدائمة 😊', 'حكمتك وذكاؤك في حل المشاكل 💡', 'روحك الكوميدية وحسك الفكاهي 🎭']
+                    },
+                    {
+                        q: 'لو أُعطيت قوة خارقة ليوم واحد، ماذا تختار؟',
+                        options: ['نشر السعادة في كل مكان ✨', 'الطيران واكتشاف العالم 🌍', 'قراءة الأفكار ومساعدة الآخرين 🧠']
+                    }
+                ],
+                titles: ['صاحب الطاقة الإيجابية المشرقة ☀️✨', 'الروح الملهمة والقلب الذهبي 💛', 'نجم السعادة والبهجة 🌟']
+            },
+            whoami: {
+                title: 'من أنا؟ (ألغاز غير مشهورة)',
+                icon: '<i class="fa-solid fa-circle-question"></i>',
+                questions: [
+                    {
+                        q: 'أنا شيء أمشي بلا أقدام، وأبكي بلا عينين، وتفرح بي الأرض والزرع.. فمن أنا؟',
+                        options: ['السحابة / المطر 🌧️', 'الرياح 💨', 'القطار 🚂', 'الظل 👤'],
+                        correct: 0,
+                        feedback: 'أحسنت القراءة والاستنتاج! إجابة قوية!'
+                    },
+                    {
+                        q: 'أنا شيء موجود في كل بيت، أتحرك دائماً ولا أتحرك من مكاني أبداً، وأذكرك بالوقت.. فمن أنا؟',
+                        options: ['ساعة الحائط 🕰️', 'التلفاز 📺', 'الثلاجة 🧊', 'المرآة 🪞'],
+                        correct: 0,
+                        feedback: 'ذكاء حاد وبديهة خارقة!'
+                    }
+                ],
+                titles: ['سيد الألغاز الخفية 🕵️‍♂️', 'كاشف الأسرار العظيم 🔮', 'المفكر الاستثنائي 🧠']
+            },
+            decoder: {
+                title: 'فك الشفرة والرموز',
+                icon: '<i class="fa-solid fa-key"></i>',
+                questions: [
+                    {
+                        q: 'اكتشف الرقم المفقود في النمط التالي: ( 2 ، 4 ، 8 ، 16 ، ... ؟ )',
+                        options: ['32 🔢', '20 🔢', '24 🔢', '64 🔢'],
+                        correct: 0,
+                        feedback: 'عملية حسابية فائقة السرعة! أنت محترف شفرات!'
+                    },
+                    {
+                        q: 'فك شفرة الإيموجي التالية لمعرفة الكلمة: ( ☀️ + 🏫 = ... ؟ )',
+                        options: ['صباح المدرسة 🌅', 'مدرسة الشمس ☀️', 'العطلة 🏖️', 'الواجب 📝'],
+                        correct: 0,
+                        feedback: 'تحليل منطقي مبهر ورائع جدًا!'
+                    }
+                ],
+                titles: ['مهندس الشفرات الخارقة 🔐', 'مفكك الرموز العبادي 💻✨', 'عبقري الأنماط الرياضية ⚡']
+            },
+            detective: {
+                title: 'المحقق الذكي',
+                icon: '<i class="fa-solid fa-user-secret"></i>',
+                questions: [
+                    {
+                        q: 'القضية: اختفت قطعة كعك من المطبخ! الأدلة: وجدنا آثار سكر على أنف القط، وبصمات قطرات عصير بالقرب من الطاولة. من المشتبه به الأقوى؟',
+                        options: ['القط المحب للحليّ 🐱', 'العاصفة الرعدية 🌩️', 'النملة النشيطة 🐜', 'الكعكة هربت بنفسها 🍰'],
+                        correct: 0,
+                        feedback: 'استنتاج شارلوك هولمز! القضية حُلّت بنجاح!'
+                    }
+                ],
+                titles: ['المحقق الأسطوري الذكي 🔍🎩', 'قاهر الألغاز والغموض ⚖️', 'الخبير الاستنتاجي الأول 🌟']
+            }
+        };
+
+        // --- INIT & UTILS ---
+        window.onload = function() {
+            document.getElementById('currentYear').innerText = new Date().getFullYear();
+            updateAdminStats();
+        };
+
+        function showSection(sectionId) {
+            ['welcomeScreen', 'gameSelectScreen', 'gameplayScreen', 'certificateScreen', 'adminPanelScreen'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- STEP 1: NAME ENTRY ---
+        function startSelection() {
+            const nameInput = document.getElementById('playerName');
+            const name = nameInput.value.trim();
+            const errorEl = document.getElementById('nameError');
+
+            if (!name) {
+                errorEl.classList.remove('hidden');
+                nameInput.focus();
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            currentParticipant.name = name;
+            currentParticipant.id = Date.now().toString();
+            currentParticipant.date = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            document.getElementById('greetingTag').innerText = `أهلاً بك يا بطل: ${name} ✨`;
+            showSection('gameSelectScreen');
+        }
+
+        // --- STEP 2: GAME SELECTION ---
+        let currentStepIndex = 0;
+
+        function selectGame(gameId) {
+            currentParticipant.gameId = gameId;
+            const game = gamesData[gameId];
+            currentParticipant.gameTitle = game.title;
+            currentStepIndex = 0;
+
+            document.getElementById('currentGameTitle').innerText = game.title;
+            document.getElementById('currentGameIcon').innerHTML = game.icon;
+
+            showSection('gameplayScreen');
+            renderGameStep();
+        }
+
+        // --- STEP 3: GAMEPLAY RENDERING ---
+        function renderGameStep() {
+            const container = document.getElementById('gameContentArea');
+            const progressBadge = document.getElementById('gameProgressBadge');
+            const gameId = currentParticipant.gameId;
+            const game = gamesData[gameId];
+
+            if (gameId === 'quiz' || gameId === 'whoami' || gameId === 'decoder' || gameId === 'detective') {
+                const qList = game.questions;
+                if (currentStepIndex >= qList.length) {
+                    finishGame();
+                    return;
+                }
+                const qData = qList[currentStepIndex];
+                progressBadge.innerText = `سؤال ${currentStepIndex + 1} من ${qList.length}`;
+
+                container.innerHTML = `
+                    <div class="space-y-6 animate-fadeIn">
+                        <h4 class="text-lg md:text-xl font-bold text-gray-800 leading-relaxed text-center">
+                            ${qData.q}
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${qData.options.map((opt, idx) => `
+                                <button onclick="answerQuestion(${idx})" class="p-4 rounded-2xl border-2 border-gold-200 hover:border-gold-500 bg-amber-50/50 hover:bg-gold-500 hover:text-white font-bold text-sm text-gray-700 transition shadow-sm text-right flex items-center justify-between group">
+                                    <span>${opt}</span>
+                                    <i class="fa-solid fa-circle-check opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="stepFeedback" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-800 font-bold text-center text-sm animate-bounce">
+                        </div>
+                    </div>
+                `;
+            } 
+            else if (gameId === 'personality') {
+                const qList = game.questions;
+                if (currentStepIndex >= qList.length) {
+                    finishGame();
+                    return;
+                }
+                const qData = qList[currentStepIndex];
+                progressBadge.innerText = `سؤال ${currentStepIndex + 1} من ${qList.length}`;
+
+                container.innerHTML = `
+                    <div class="space-y-6 animate-fadeIn">
+                        <h4 class="text-lg md:text-xl font-bold text-gray-800 leading-relaxed text-center">
+                            ${qData.q}
+                        </h4>
+                        <div class="space-y-3">
+                            ${qData.options.map((opt, idx) => `
+                                <button onclick="answerPersonality()" class="w-full p-4 rounded-2xl border-2 border-gold-200 hover:border-gold-500 bg-amber-50/40 hover:bg-gold-500 hover:text-white font-bold text-sm text-gray-700 transition shadow-sm text-right flex items-center justify-between">
+                                    <span>${opt}</span>
+                                    <i class="fa-solid fa-heart text-gold-400"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            else if (gameId === 'treasure') {
+                const step = game.steps[currentStepIndex];
+                if (typeof step === 'undefined' || currentStepIndex === 'win') {
+                    finishGame();
+                    return;
+                }
+                progressBadge.innerText = `محطة المغامرة ${currentStepIndex + 1}`;
+
+                container.innerHTML = `
+                    <div class="space-y-6 text-center animate-fadeIn">
+                        <div class="p-5 rounded-2xl bg-amber-50 border border-gold-300 text-gray-800 font-semibold text-base leading-relaxed">
+                            ${step.story}
+                        </div>
+                        <div class="grid grid-cols-1 gap-3">
+                            ${step.choices.map((c, i) => `
+                                <button onclick="nextTreasureStep(${typeof c.next === 'number' ? c.next : `'${c.next}'`}, '${c.textFeedback}')" class="p-4 rounded-2xl gold-gradient-bg text-white font-bold text-sm shadow-md hover:opacity-95 transition flex items-center justify-center gap-2">
+                                    <span>${c.text}</span>
+                                    <i class="fa-solid fa-compass"></i>
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div id="treasureFeedback" class="hidden p-3 rounded-xl bg-gold-100 text-gold-900 font-bold text-xs"></div>
+                    </div>
+                `;
+            }
+        }
+
+        function answerQuestion(index) {
+            const feedbackEl = document.getElementById('stepFeedback');
+            const game = gamesData[currentParticipant.gameId];
+            const qData = game.questions[currentStepIndex];
+
+            feedbackEl.innerText = qData.feedback || 'أداء ممتاز ورائع جدًا!';
+            feedbackEl.classList.remove('hidden');
+
+            setTimeout(() => {
+                currentStepIndex++;
+                renderGameStep();
+            }, 1200);
+        }
+
+        function answerPersonality() {
+            currentStepIndex++;
+            renderGameStep();
+        }
+
+        function nextTreasureStep(nextIndex, feedbackMsg) {
+            const fb = document.getElementById('treasureFeedback');
+            if (fb) {
+                fb.innerText = feedbackMsg;
+                fb.classList.remove('hidden');
+            }
+
+            setTimeout(() => {
+                if (nextIndex === 'win') {
+                    finishGame();
+                } else {
+                    currentStepIndex = nextIndex;
+                    renderGameStep();
+                }
+            }, 1000);
+        }
+
+        // --- STEP 4: FINISH GAME & CELEBRATION ---
+        function finishGame() {
+            const game = gamesData[currentParticipant.gameId];
+            // Pick a random title from the list
+            const titles = game.titles;
+            const randomTitle = titles[Math.floor(Math.random() * titles.length)];
+            currentParticipant.badgeTitle = randomTitle;
+
+            // Trigger Confetti
+            try {
+                confetti({
+                    particleCount: 120,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    colors: ['#bf953f', '#fcf6ba', '#b38728', '#ffffff']
+                });
+            } catch(e) {}
+
+            // Populate Certificate
+            document.getElementById('certPlayerName').innerText = currentParticipant.name;
+            document.getElementById('certGameName').innerText = currentParticipant.gameTitle;
+            document.getElementById('certTitleBadge').innerText = randomTitle;
+            document.getElementById('certDate').innerText = currentParticipant.date;
+
+            // Save basic record to LocalStorage for Admin
+            saveParticipantRecord();
+
+            showSection('certificateScreen');
+        }
+
+        // --- STEP 5: PRIVATE MESSAGE TO OWNER ---
+        function sendPrivateMessage() {
+            const msgInput = document.getElementById('privateMessageInput');
+            const msg = msgInput.value.trim();
+
+            if (!msg) return;
+
+            currentParticipant.message = msg;
+            updateParticipantRecordMessage(msg);
+
+            document.getElementById('messageSentAlert').classList.remove('hidden');
+            document.getElementById('sendMessageBtn').disabled = true;
+            document.getElementById('sendMessageBtn').classList.add('opacity-50');
+            msgInput.value = '';
+        }
+
+        // --- STORAGE & ADMIN LOGIC ---
+        function getRecords() {
+            const data = localStorage.getItem('be_proud_participants');
+            return data ? JSON.parse(data) : [];
+        }
+
+        function saveParticipantRecord() {
+            const records = getRecords();
+            // Check if already saved
+            const existingIndex = records.findIndex(r => r.id === currentParticipant.id);
+            if (existingIndex > -1) {
+                records[existingIndex] = { ...currentParticipant };
+            } else {
+                records.unshift({ ...currentParticipant });
+            }
+            localStorage.setItem('be_proud_participants', JSON.stringify(records));
+            updateAdminStats();
+        }
+
+        function updateParticipantRecordMessage(msg) {
+            const records = getRecords();
+            const record = records.find(r => r.id === currentParticipant.id);
+            if (record) {
+                record.message = msg;
+                localStorage.setItem('be_proud_participants', JSON.stringify(records));
+                updateAdminStats();
+            }
+        }
+
+        // --- ADMIN AUTH MODAL ---
+        function openAdminAuthModal() {
+            document.getElementById('adminAuthModal').classList.remove('hidden');
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('authErrorMsg').classList.add('hidden');
+        }
+
+        function closeAdminAuthModal() {
+            document.getElementById('adminAuthModal').classList.add('hidden');
+        }
+
+        function verifyAdminPassword() {
+            const pwd = document.getElementById('adminPasswordInput').value;
+            if (pwd === ADMIN_PASSWORD_KEY) {
+                closeAdminAuthModal();
+                showAdminPanel();
+            } else {
+                document.getElementById('authErrorMsg').classList.remove('hidden');
+            }
+        }
+
+        function showAdminPanel() {
+            updateAdminStats();
+            showSection('adminPanelScreen');
+        }
+
+        function updateAdminStats() {
+            const records = getRecords();
+            document.getElementById('totalParticipantsCount').innerText = records.length;
+            
+            const msgCount = records.filter(r => r.message && r.message.trim() !== '').length;
+            document.getElementById('totalMessagesCount').innerText = msgCount;
+
+            // Calculate top game
+            if (records.length > 0) {
+                const counts = {};
+                records.forEach(r => { counts[r.gameTitle] = (counts[r.gameTitle] || 0) + 1; });
+                let topGame = '';
+                let maxCount = 0;
+                for (let g in counts) {
+                    if (counts[g] > maxCount) {
+                        maxCount = counts[g];
+                        topGame = g;
+                    }
+                }
+                document.getElementById('topGameName').innerText = topGame || '-';
+            } else {
+                document.getElementById('topGameName').innerText = '-';
+            }
+
+            // Populate Table
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+
+            if (records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-6 text-center text-gray-400">لا توجد مشاركات مسجلة حتى الآن</td></tr>`;
+                return;
+            }
+
+            records.forEach((r, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-amber-50/40 transition';
+                tr.innerHTML = `
+                    <td class="p-3 font-bold text-gray-500">${idx + 1}</td>
+                    <td class="p-3 font-bold text-gray-800">${escapeHtml(r.name || 'مشارك')}</td>
+                    <td class="p-3 text-gray-700">${escapeHtml(r.gameTitle || '-')}</td>
+                    <td class="p-3 font-amiri text-amber-900 font-bold">${escapeHtml(r.badgeTitle || '-')}</td>
+                    <td class="p-3 text-xs text-gray-400">${escapeHtml(r.date || '-')}</td>
+                    <td class="p-3">
+                        ${r.message ? `
+                            <div class="p-2.5 rounded-xl bg-amber-50 border border-gold-300 text-amber-900 text-xs font-semibold">
+                                💌 ${escapeHtml(r.message)}
+                            </div>
+                        ` : `<span class="text-gray-300 text-xs">لا يوجد</span>`}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function clearAllData() {
+            if (confirm('هل أنت تأكد من مسح جميع بيانات المشاركين والرسائل الخاصة؟')) {
+                localStorage.removeItem('be_proud_participants');
+                updateAdminStats();
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
